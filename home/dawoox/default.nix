@@ -76,6 +76,7 @@ in
       trashy
       onlyoffice-desktopeditors
       mongodb-compass
+      mistral-vibe
     ];
   };
 
