@@ -79,8 +79,4 @@ in
       mistral-vibe
     ];
   };
-
-  services.arrpc = {
-    enable = true;
-  };
 }
