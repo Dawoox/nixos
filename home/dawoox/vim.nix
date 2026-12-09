@@ -19,52 +19,52 @@ in
       vim-wakatime
     ] ++ [ vim-epitech ];
     extraConfig = ''
-    let mapleader = " "
+      let mapleader = " "
 
-    " File format
-    set fileformat=unix
+      " File format
+      set fileformat=unix
 
-    " Lines numbers
-    set number
-    set relativenumber
+      " Lines numbers
+      set number
+      set relativenumber
 
-    " 80 columns
-    set colorcolumn=80
-    set cursorline
+      " 80 columns
+      set colorcolumn=80
+      set cursorline
 
-    " Indents
-    set smartindent
-    set tabstop=4
-    set softtabstop=4
-    set shiftwidth=4
-    set expandtab
+      " Indents
+      set smartindent
+      set tabstop=4
+      set softtabstop=4
+      set shiftwidth=4
+      set expandtab
 
-    " Infinite undo
-    if has('persistent_undo')
-        set undodir=$HOME/.vim/undo
-        set undofile
-    endif
+      " Infinite undo
+      if has('persistent_undo')
+          set undodir=$HOME/.vim/undo
+          set undofile
+      endif
 
-    " Swapfiles
-    set noswapfile
+      " Swapfiles
+      set noswapfile
 
-    " Colors
-    syntax on
-    colorscheme pablo
-    hi Normal guibg=NONE ctermbg=NONE
+      " Colors
+      syntax on
+      colorscheme pablo
+      hi Normal guibg=NONE ctermbg=NONE
 
-    " Hightlight spaces
-    highlight RedundantSpaces ctermbg=red guibg=red
-    match RedundantSpaces /\s\+$/
+      " Hightlight spaces
+      highlight RedundantSpaces ctermbg=red guibg=red
+      match RedundantSpaces /\s\+$/
 
-    " Switch between buffers
-    map <leader>l :bnext<cr>
-    map <leader>h :bprevious<cr>
-    map <leader>x :bdelete<cr>
+      " Switch between buffers
+      map <leader>l :bnext<cr>
+      map <leader>h :bprevious<cr>
+      map <leader>x :bdelete<cr>
 
-    " Smooth scroll
-    map <C-u> <C-u>zz<cr>
-    map <C-d> <C-d>zz<cr>
+      " Smooth scroll
+      map <C-u> <C-u>zz<cr>
+      map <C-d> <C-d>zz<cr>
     '';
   };
 }
