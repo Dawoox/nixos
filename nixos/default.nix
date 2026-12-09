@@ -62,7 +62,6 @@
     shells = with pkgs; [ zsh ];
     systemPackages = with pkgs; [
       git
-      vim
     ];
     pathsToLink = [ "/share/nix-direnv" ];
     etc.issue.text = (builtins.readFile ./issue.txt);
