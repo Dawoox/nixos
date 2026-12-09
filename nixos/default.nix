@@ -51,6 +51,11 @@
     desktopManager.cosmic.enable = true;
     displayManager.cosmic-greeter.enable = true;
     lact.enable = true;
+    mullvad-vpn = {
+      enable = true;
+      gui.enable = true;
+    };
+    # framework-control.enable = true;
   };
 
   environment = {

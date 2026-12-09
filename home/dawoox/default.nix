@@ -70,6 +70,7 @@ in
       cider-2
       _1password-gui
       prismlauncher
+      obs-studio
 
       # Temporary
       # Those packages may stop working at any time
@@ -77,6 +78,7 @@ in
       onlyoffice-desktopeditors
       mongodb-compass
       unstable.mistral-vibe
+      samba
     ];
   };
 }
