@@ -5,9 +5,6 @@
     sessionVariables = {
       NH_FLAKE = "/home/dawoox/config";
     };
-    initContent = ''
-      eval "$(direnv hook zsh)"
-    '';
     shellAliases = {
       "epidock" = "sudo docker run -it --rm -v $(pwd):/home/project -w /home/project epitechcontent/epitest-docker:latest /bin/bash";
       "lz" = "lazygit";
