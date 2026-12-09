@@ -26,8 +26,6 @@
         config = {
           allowUnfree = true;
           permittedInsecurePackages = [
-            "electron-19.1.9"
-            "electron-25.9.0"
             "clion-2026.2.4.1"
           ];
         };
