@@ -15,8 +15,6 @@ in
     ./kitty.nix
     ./firefox.nix
     ./exa.nix
-    ./gtk.nix
-    ./qt.nix
   ];
 
   programs.zen-browser = {
