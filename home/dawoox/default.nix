@@ -40,13 +40,11 @@ in
       wget # Download utility
       tree # Display directory tree
       kitty # Terminal
-      temurin-jre-bin-21 # Java 17 JRE
       apfs-fuse # Support for Apple File System
       swtpm # TPM emulator for qemu vm
 
       # === Utils ===
       bat # Just like cat but in a vim buffer
-      virt-manager # Virtual machine manager
       qemu # QEMU emulation system
       man-pages # Who doesn't know these ?
       croc # P2P file transfer
@@ -54,19 +52,17 @@ in
       nvtopPackages.amd # GPU Monitoring
       btop # System Monitoring
       unar # Better archiver/unarchiver
-      # nixd
-      nh
+      nh # Nix helper
       _1password-cli
       rclone
-      pi-coding-agent
 
       # === GUI/Desktop ===
-      jetbrains.pycharm
-      jetbrains.clion
-      jetbrains.rust-rover
-      jetbrains.goland
-      #jetbrains.datagrip
-      jetbrains.webstorm
+      virt-manager # Virtual machine manager
+      pycharm
+      clion
+      rust-rover
+      goland
+      webstorm
       obsidian # Note taking / global text editor
       vesktop # Discord third-party client, fix screenshare
       termius # SSH Client
@@ -76,13 +72,14 @@ in
       _1password-gui
       prismlauncher
       obs-studio
+      easyeffects
+      unstable.mistral-vibe
 
       # Temporary
       # Those packages may stop working at any time
       trashy
       onlyoffice-desktopeditors
       mongodb-compass
-      unstable.mistral-vibe
       samba
     ];
   };
