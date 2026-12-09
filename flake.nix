@@ -15,7 +15,14 @@
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-unstable";
+        home-manager.follows = "home-manager";
+      };
+    };
+
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
     };
   };
 
@@ -46,6 +53,7 @@
         zenBrowser = inputs.zen-browser;
       };
 
+      nix-flatpak = inputs.nix-flatpak.nixosModules.nix-flatpak;
       hardware = inputs.nixos-hardware.nixosModules;
 
       defaultConfig = {
@@ -71,6 +79,7 @@
       nixosConfigurations."neutron" = inputs.nixpkgs.lib.nixosSystem (defaultConfig // {
         modules = defaultConfig.modules ++ [
           { nixpkgs.config = cfg.config; }
+          nix-flatpak
           ./nixos/default.nix
           hardware.framework-16-7040-amd
         ];

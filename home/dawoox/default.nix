@@ -16,10 +16,6 @@ in
     ./zen.nix
   ];
 
-  xdg.systemDirs.data = [
-    "/var/lib/flatpak/exports/bin"
-  ];
-
   gtk.gtk4.theme = config.gtk.theme;
 
   home = {
@@ -50,6 +46,7 @@ in
       nh # Nix helper
       _1password-cli
       rclone
+      enroll
 
       # === GUI/Desktop ===
       virt-manager # Virtual machine manager
