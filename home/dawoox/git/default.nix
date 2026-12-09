@@ -4,6 +4,7 @@
 
   programs.git = {
     enable = true;
+    
     settings = {
       user = {
         name = "Dawoox";
@@ -17,6 +18,7 @@
     };
     
     lfs.enable = true;
+
     signing = {
       key = "07E03A064DC6EEA7";
       signByDefault = false;
