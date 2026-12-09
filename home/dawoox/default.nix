@@ -70,16 +70,15 @@ in
       cider-2
       _1password-gui
       prismlauncher
+      obs-studio
 
       # Temporary
       # Those packages may stop working at any time
       trashy
       onlyoffice-desktopeditors
       mongodb-compass
+      unstable.mistral-vibe
+      samba
     ];
-  };
-
-  services.arrpc = {
-    enable = true;
   };
 }
