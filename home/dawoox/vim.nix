@@ -1,19 +1,24 @@
 { pkgs, ... }:
+let
+  vim-epitech = pkgs.vimUtils.buildVimPlugin {
+    pname = "vim-epitech";
+    version = "unstable-2023-10-07";
+    src = pkgs.fetchFromGitHub {
+      owner = "drawbu";
+      repo = "vim-epitech";
+      rev = "9d534c65ef4efa7830bad055268219b2f49fe88e";
+      hash = "sha256-tqudZZNO3oCfxeWmrNzY6Y9F+VrqU8RatlC/Qcndfzk=";
+    };
+  };
+in
 {
   programs.vim = {
     enable = true;
     defaultEditor = true;
+    plugins = with pkgs.vimPlugins; [
+      vim-wakatime
+    ] ++ [ vim-epitech ];
     extraConfig = ''
-    " Plugins
-    source ${pkgs.vimPlugins.vim-plug}/plug.vim
-    call plug#begin()
-
-    Plug 'wakatime/vim-wakatime'
-    Plug 'christoomey/vim-tmux-navigator'
-    Plug 'drawbu/vim-epitech'
-
-    call plug#end()
-
     let mapleader = " "
 
     " File format
