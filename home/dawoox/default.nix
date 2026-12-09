@@ -1,9 +1,11 @@
-{ pkgs, ida, config, unstable, ... }:
+{ pkgs, config, unstable, zenBrowser, ... }:
 let
   username = "dawoox";
 in
 {
   imports = [
+    zenBrowser.homeModules.beta
+
     ./shell
     ./git
     ./vim
@@ -16,6 +18,11 @@ in
     ./gtk.nix
     ./qt.nix
   ];
+
+  programs.zen-browser = {
+    enable = true;
+    #setAsDefaultBrowser = true;
+  };
 
   xdg.systemDirs.data = [
     "/var/lib/flatpak/exports/bin"
