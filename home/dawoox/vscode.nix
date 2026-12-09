@@ -4,16 +4,16 @@ let
     mktplcRef = {
       name = "material-palenight-theme";
       publisher = "whizkydee";
-      version = "2.0.3";
-      sha256 = "sha256-qz2pz9JlnO2OV3eJnRqzbcic1lzpl0ViygwhNjZOWpI=";
+      version = "2.0.5";
+      sha256 = "sha256-GuHPycE9uYz2BCwTffpI/i4PpnYwov2b6x8fArz7loA=";
     };
   };
   material-icons = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
     mktplcRef = {
       name = "a-file-icon-vscode";
       publisher = "atommaterial";
-      version = "1.2.0";
-      sha256 = "sha256-PgvhqqMvIvBej96mnoNMgtniuKHzlu+XB1rbSLqPF7E=";
+      version = "2.0.1";
+      sha256 = "sha256-56AA4YUPFtHhy/ZdjEAjEJaDTvGHxX+mjy+C8VnPi70=";
     };
   };
   nix-plugins = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
@@ -28,16 +28,8 @@ let
     mktplcRef = {
       name = "nix-ide";
       publisher = "jnoortheen";
-      version = "0.2.2";
-      sha256 = "sha256-jwOM+6LnHyCkvhOTVSTUZvgx77jAg6hFCCpBqY8AxIg=";
-    };
-  };
-  direnv = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
-    mktplcRef = {
-      name = "direnv";
-      publisher = "mkhl";
-      version = "0.16.0";
-      sha256 = "sha256-u2AFjvhm3zio1ygW9yD9ZwbywLrEssd0O7/0AtfCvMo=";
+      version = "0.5.13";
+      sha256 = "sha256-0pMMnYFX+Ghs42Tvfcv9QqwhrEhCjIa7+6xJ51Fa0Dk=";
     };
   };
 in
@@ -45,37 +37,25 @@ in
   programs.vscode = {
     enable = true;
     package = unstable.vscode;
-    mutableExtensionsDir = true;
+    mutableExtensionsDir = false;
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [
         palenight-theme
         material-icons
         nix-plugins
         nix-ide
-        direnv
       ];
       userSettings = {
-        # Themes
+        "window.titleBarStyle" = "custom";
         "workbench.iconTheme" = "a-file-icon-vscode";
         "workbench.colorTheme" = "Palenight (Mild Contrast)";
         "editor.fontSize" = 14;
 
-        # File settings
         "files.autoSave" = "onFocusChange";
+        "files.readonlyFromPermissions" = true;
 
-        # Git / Github
-        "git.autofetch" = true;
-
-        "window.titleBarStyle" = "custom";
-
-        # Disable auto check updates
         "update.mode" = "none";
-
-        # Use system platformio
-        #"platformio-ide.useBuiltinPIOCore" = "false";
-
-        # Open as read-only files marked as such by the filesystem
-        "files.readonlyFromPermissions" = "true";
+        "extensions.autoUpdate" = false;
       };
     };
   };
