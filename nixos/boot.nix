@@ -16,7 +16,11 @@
         useOSProber = true;
       };
     };
+
     plymouth.enable = true;
+
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [ "quiet" ];
+    kernelModules = [ "ntsync" ];
   };
 }

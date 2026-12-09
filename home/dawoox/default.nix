@@ -1,26 +1,20 @@
-{ pkgs, config, unstable, zenBrowser, ... }:
+{ pkgs, config, unstable, ... }:
 let
   username = "dawoox";
 in
 {
   imports = [
-    zenBrowser.homeModules.beta
-
     ./shell
     ./git
-    ./vim
+    ./vim.nix
     ./ssh.nix
     ./vscode.nix
     ./direnv.nix
     ./kitty.nix
     ./firefox.nix
     ./exa.nix
+    ./zen.nix
   ];
-
-  programs.zen-browser = {
-    enable = true;
-    #setAsDefaultBrowser = true;
-  };
 
   xdg.systemDirs.data = [
     "/var/lib/flatpak/exports/bin"
@@ -44,6 +38,7 @@ in
       swtpm # TPM emulator for qemu vm
 
       # === Utils ===
+      git
       bat # Just like cat but in a vim buffer
       qemu # QEMU emulation system
       man-pages # Who doesn't know these ?

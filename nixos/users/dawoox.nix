@@ -10,4 +10,6 @@
     createHome = true;
     extraGroups = [ "networkmanager" "wheel" "libvirtd" "docker" "dialout" ];
   };
+
+  programs.zsh.enable = true;
 }

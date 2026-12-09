@@ -1,5 +1,51 @@
 { pkgs, hyprland, ... }:
 {
+  imports = [
+    ./users/dawoox.nix
+    ./boot.nix
+    ./gaming.nix
+    ./graphical.nix
+    ./hardware-configuration.nix
+    ./security.nix
+    ./virt.nix
+  ];
+
+  system.stateVersion = "26.05";
+
+  networking = {
+    hostName = "neutron";
+    networkmanager.enable = true;
+    firewall = {
+      allowedTCPPorts = [ 27016 ];
+      allowedUDPPorts = [ 27016 ];
+    };
+  };
+
+  hardware = {
+    bluetooth.enable = true;
+  };
+
+  console.keyMap = "fr";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings = {
+      LC_ADDRESS = "fr_FR.UTF-8";
+      LC_IDENTIFICATION = "fr_FR.UTF-8";
+      LC_MEASUREMENT = "fr_FR.UTF-8";
+      LC_MONETARY = "fr_FR.UTF-8";
+      LC_NAME = "fr_FR.UTF-8";
+      LC_NUMERIC = "fr_FR.UTF-8";
+      LC_PAPER = "fr_FR.UTF-8";
+      LC_TELEPHONE = "fr_FR.UTF-8";
+      LC_TIME = "fr_FR.UTF-8";
+    };
+  };
+
+  time = {
+    timeZone = "America/Vancouver"; # Europe/Paris
+    hardwareClockInLocalTime = true;
+  };
+
   nix = {
     gc = {
       automatic = true;
@@ -19,53 +65,29 @@
     config.allowUnfree = true;
   };
 
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-  time.timeZone = "America/Vancouver"; # Europe/Paris
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "fr_FR.UTF-8";
-    LC_IDENTIFICATION = "fr_FR.UTF-8";
-    LC_MEASUREMENT = "fr_FR.UTF-8";
-    LC_MONETARY = "fr_FR.UTF-8";
-    LC_NAME = "fr_FR.UTF-8";
-    LC_NUMERIC = "fr_FR.UTF-8";
-    LC_PAPER = "fr_FR.UTF-8";
-    LC_TELEPHONE = "fr_FR.UTF-8";
-    LC_TIME = "fr_FR.UTF-8";
-  };
-
-  zramSwap.enable = true;
-
-  programs = {
-    zsh.enable = true;
-    dconf.enable = true; # virt-manager requires dconf to save settings
+  zramSwap = {
+    enable = true;
+    memoryPercent = 15;
   };
 
   services = {
-    libinput.enable = true;
+    openssh.enable = true;
+
     fwupd.enable = true;
     upower.enable = true;
-    flatpak.enable = true;
+
     tailscale.enable = true;
-    desktopManager.cosmic.enable = true;
-    displayManager.cosmic-greeter.enable = true;
-    lact.enable = true;
-    mullvad-vpn = {
-      enable = true;
-      gui.enable = true;
-    };
-    # framework-control.enable = true;
   };
 
   environment = {
     shells = with pkgs; [ zsh ];
-    systemPackages = with pkgs; [
-      git
-    ];
     pathsToLink = [ "/share/nix-direnv" ];
-    etc.issue.text = (builtins.readFile ./issue.txt);
+    etc.issue.text = (builtins.readFile ../assets/issue.txt);
   };
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # Don't wait for NetworkManager initialization to continue the rebuild
+  # This prevent waiting the 60 timeout for NetworkManager
+  # This condition trigger with some edge-cases network configurations
+  # For example, having a bridge with a wireguard VPN connection in it
+  systemd.services.NetworkManager-wait-online.enable = false;
 }

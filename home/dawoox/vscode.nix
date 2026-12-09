@@ -1,4 +1,4 @@
-{ config, pkgs, unstable, ... }:
+{ pkgs, unstable, ... }:
 let
   palenight-theme = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
     mktplcRef = {

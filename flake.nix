@@ -71,7 +71,7 @@
       nixosConfigurations."neutron" = inputs.nixpkgs.lib.nixosSystem (defaultConfig // {
         modules = defaultConfig.modules ++ [
           { nixpkgs.config = cfg.config; }
-          ./configuration.nix
+          ./nixos/default.nix
           hardware.framework-16-7040-amd
         ];
       });
